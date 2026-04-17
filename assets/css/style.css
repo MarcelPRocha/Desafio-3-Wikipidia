@@ -1,0 +1,67 @@
+:root {
+    --primary-color: #0070d1;
+    --bg-color: #ffffff;
+    --text-color: #202122;
+    --border-color: #a2a9b1;
+    --sidebar-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.grid-container {
+    display: grid;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+    grid-template-columns: 200px 1fr 250px;
+    /* Layout Wikipedia Clássico */
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .sidebar,
+    .infobox {
+        order: 2;
+    }
+
+    .main-content {
+        order: 1;
+    }
+}
+
+.sidebar {
+    background: var(--sidebar-bg);
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    height: fit-content;
+    position: sticky;
+    top: 10px;
+}
+
+.infobox {
+    border: 1px solid var(--border-color);
+    background: #fdfdfd;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.main-content h1 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
